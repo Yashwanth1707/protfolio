@@ -4,7 +4,6 @@ import {
   SiReact,
   SiJavascript,
   SiHtml5,
-  SiCss,
   SiExpo,
   SiFlutter,
   SiNodedotjs,
@@ -20,7 +19,7 @@ import {
   SiGithubactions,
   SiGoogleadmob,
 } from 'react-icons/si'
-import { FaAws, FaJava } from 'react-icons/fa6'
+import { FaAws, FaJava, FaCss3Alt } from 'react-icons/fa6'
 import {
   LuBrainCircuit,
   LuSparkles,
@@ -60,7 +59,7 @@ const skillGroups = [
       { name: 'React', icon: SiReact },
       { name: 'JavaScript', icon: SiJavascript },
       { name: 'HTML5', icon: SiHtml5 },
-      { name: 'CSS3', icon: SiCss },
+      { name: 'CSS3', icon: FaCss3Alt },
     ],
   },
   {
