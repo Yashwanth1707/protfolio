@@ -1,114 +1,152 @@
-import { motion } from 'framer-motion'
-import { useInView } from 'framer-motion'
-import { useRef } from 'react'
-import { FaCode, FaLaptopCode, FaMobile } from 'react-icons/fa'
+import { useState, useRef } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
+import { LuGlobe, LuSmartphone, LuLayers, LuBot } from 'react-icons/lu'
+import devWorkbenchImg from '../assets/images/dev_systems_workbench_1797782786903.jpg'
+
+const focusAreas = [
+  {
+    index: '01',
+    icon: LuGlobe,
+    title: 'Web Development',
+    description:
+      'Responsive, resilient web platforms and internal portals built for daily institutional and commercial scale.',
+  },
+  {
+    index: '02',
+    icon: LuSmartphone,
+    title: 'Mobile Apps',
+    description:
+      'Cross-platform iOS and Android applications crafted with Flutter and React Native for field teams and customers.',
+  },
+  {
+    index: '03',
+    icon: LuLayers,
+    title: 'Full Stack Architecture',
+    description:
+      'End-to-end engineering from relational PostgreSQL and MySQL schemas through API-only backends, containers, and cloud deployment.',
+  },
+  {
+    index: '04',
+    icon: LuBot,
+    title: 'Agentic Automations & AI Analysis',
+    description:
+      'Multi-step autonomous workflows, structured operational diagnostics, and self-hosted LLM integrations guarded by audit trails and human approval gates.',
+  },
+]
+
+const easeEditorial = [0.16, 1, 0.3, 1]
 
 const About = () => {
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: "-100px" })
+  const [imgError, setImgError] = useState(false)
+  const sectionRef = useRef(null)
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-      },
-    },
-  }
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 50 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6 },
-    },
-  }
-
-  const highlights = [
-    {
-      icon: <FaCode size={32} />,
-      title: "Web Development",
-      description: "Crafting responsive and performant web applications"
-    },
-    {
-      icon: <FaMobile size={32} />,
-      title: "Mobile Apps",
-      description: "Building cross-platform mobile solutions"
-    },
-    {
-      icon: <FaLaptopCode size={32} />,
-      title: "Full Stack",
-      description: "End-to-end development expertise"
-    }
-  ]
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  })
+  const mediaY = useTransform(scrollYProgress, [0, 1], ['-6%', '6%'])
 
   return (
-    <section id="about" ref={ref} className="py-20 bg-white">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-        >
-          <motion.div variants={itemVariants} className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4">
-              About <span className="text-gradient">Me</span>
+    <section
+      id="about"
+      ref={sectionRef}
+      className="py-20 sm:py-24 md:py-32 bg-[#09090B] border-t border-white/10"
+    >
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 md:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.65, ease: easeEditorial }}
+            className="lg:col-span-6"
+          >
+            <p className="font-mono text-xs text-zinc-500 mb-3">
+              About Yashwanth G
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold text-zinc-50 tracking-tight text-balance mb-6 sm:mb-7">
+              Turning operational complexity into calm software
             </h2>
-            <div className="w-20 h-1 bg-gradient-primary mx-auto rounded-full"></div>
+
+            <div className="space-y-4 sm:space-y-5 text-sm sm:text-[15px] md:text-base text-zinc-400 leading-relaxed max-w-[58ch] mb-8 sm:mb-10">
+              <p>
+                With over 3 years of hands-on experience in web and mobile development,
+                I specialize in creating robust, scalable, and user-friendly applications.
+                My engineering work spans modern frontend frameworks, API-first backends,
+                relational databases, and cross-platform mobile delivery.
+              </p>
+              <p>
+                Increasingly, I partner with teams to weave practical agentic automations
+                and AI-assisted analysis directly into real operations—replacing manual
+                reporting and brittle handoffs with observable, token-capped workflows
+                that keep sensitive data protected.
+              </p>
+            </div>
+
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#111114] border border-white/10">
+              {!imgError ? (
+                <motion.img
+                  src={devWorkbenchImg}
+                  alt="Dark software engineering workstation with laptop and architectural planning notebook"
+                  referrerPolicy="no-referrer"
+                  onError={() => setImgError(true)}
+                  style={{ y: mediaY, scale: 1.12 }}
+                  className="w-full h-full object-cover object-center opacity-90 will-change-transform"
+                />
+              ) : (
+                <div className="w-full h-full bg-gradient-to-br from-[#161B26] via-[#0F1117] to-[#09090B] flex items-end p-5">
+                  <span className="font-mono text-xs text-zinc-500">
+                    Systems &amp; Software Architecture
+                  </span>
+                </div>
+              )}
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-[#09090B]/60 via-transparent to-transparent pointer-events-none"
+              />
+            </div>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <motion.div variants={itemVariants}>
-              <div className="relative">
-                <div className="absolute inset-0 bg-gradient-primary rounded-3xl transform rotate-6 opacity-20"></div>
-                <div className="relative bg-gradient-to-br from-primary-100 to-secondary-100 rounded-3xl p-8 shadow-xl">
-                  <h3 className="text-3xl font-bold text-gray-800 mb-4">
-                    Passionate Full Stack Developer
-                  </h3>
-                  <p className="text-gray-600 text-lg leading-relaxed mb-4">
-                    With over 3 years of hands-on experience in web and mobile development, 
-                    I specialize in creating robust, scalable, and user-friendly applications. 
-                    My journey in software development has equipped me with a diverse skill set 
-                    spanning modern frontend frameworks, backend technologies, and mobile platforms.
-                  </p>
-                  <p className="text-gray-600 text-lg leading-relaxed">
-                    I&apos;m passionate about turning ideas into reality through clean code and 
-                    innovative solutions. Whether it&apos;s building a responsive website, 
-                    developing a mobile application, or architecting complex systems, 
-                    I bring dedication and expertise to every project.
-                  </p>
-                </div>
-              </div>
-            </motion.div>
-
-            <motion.div variants={itemVariants}>
-              <div className="grid gap-6">
-                {highlights.map((item, index) => (
+          <div className="lg:col-span-6 lg:pt-8">
+            <div className="border-t border-white/10">
+              {focusAreas.map((item, idx) => {
+                const Icon = item.icon
+                return (
                   <motion.div
-                    key={index}
-                    className="flex items-start space-x-4 p-6 bg-gray-50 rounded-2xl hover:bg-gradient-to-r hover:from-primary-50 hover:to-secondary-50 transition-all duration-300"
-                    whileHover={{ scale: 1.03, x: 10 }}
-                    transition={{ type: "spring", stiffness: 300 }}
+                    key={item.index}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{
+                      duration: 0.55,
+                      delay: idx * 0.06,
+                      ease: easeEditorial,
+                    }}
+                    className="group py-6 sm:py-7 border-b border-white/10 flex items-start gap-4 sm:gap-5 hover:bg-white/[0.015] px-2 -mx-2 transition-colors"
                   >
-                    <div className="flex-shrink-0 text-primary-600">
-                      {item.icon}
+                    <div className="flex flex-col items-center gap-2 pt-1 shrink-0 w-9">
+                      <span className="font-mono text-xs text-zinc-500 tabular-nums group-hover:text-blue-400 transition-colors">
+                        {item.index}
+                      </span>
+                      <Icon
+                        className="w-4 h-4 text-zinc-500 group-hover:text-blue-400 transition-colors"
+                        aria-hidden="true"
+                      />
                     </div>
-                    <div>
-                      <h4 className="text-xl font-semibold text-gray-800 mb-2">
+                    <div className="min-w-0">
+                      <h3 className="font-display text-lg sm:text-xl font-semibold text-zinc-100 mb-1.5 sm:mb-2 transition-transform duration-200 group-hover:translate-x-1.5">
                         {item.title}
-                      </h4>
-                      <p className="text-gray-600">
+                      </h3>
+                      <p className="text-sm md:text-[15px] text-zinc-400 leading-relaxed">
                         {item.description}
                       </p>
                     </div>
                   </motion.div>
-                ))}
-              </div>
-            </motion.div>
+                )
+              })}
+            </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   )
