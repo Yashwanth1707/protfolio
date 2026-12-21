@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion'
-import { LuArrowUp } from 'react-icons/lu'
+import { ArrowUp } from 'lucide-react'
 
 const RADIUS = 20
 
@@ -30,14 +30,14 @@ const ScrollToTop = () => {
         <motion.button
           type="button"
           onClick={scrollTop}
-          initial={{ opacity: 0, scale: 0.85, y: 16 }}
+          initial={{ opacity: 0, scale: 0.85, y: 14 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.85, y: 16 }}
-          whileHover={{ scale: 1.1 }}
+          exit={{ opacity: 0, scale: 0.85, y: 14 }}
+          whileHover={{ scale: 1.08 }}
           whileTap={{ scale: 0.94 }}
-          transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
           aria-label="Scroll back to top"
-          className="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40 w-12 h-12 rounded-full bg-[#11131B]/90 backdrop-blur-md border border-white/10 flex items-center justify-center text-sky-300 hover:text-white shadow-[0_10px_30px_-8px_rgba(56,189,248,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+          className="glass-surface fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40 w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-sky-200 hover:text-white shadow-[0_12px_32px_-8px_rgba(56,189,248,0.52)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <svg
             width="48"
@@ -49,8 +49,7 @@ const ScrollToTop = () => {
             <defs>
               <linearGradient id="scrollRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stopColor="#38BDF8" />
-                <stop offset="50%" stopColor="#A78BFA" />
-                <stop offset="100%" stopColor="#34D399" />
+                <stop offset="100%" stopColor="#0284C7" />
               </linearGradient>
             </defs>
             <circle
@@ -74,7 +73,7 @@ const ScrollToTop = () => {
               }}
             />
           </svg>
-          <LuArrowUp className="relative z-10 w-4 h-4" aria-hidden="true" />
+          <ArrowUp className="relative z-10 w-4 h-4" aria-hidden="true" />
         </motion.button>
       )}
     </AnimatePresence>

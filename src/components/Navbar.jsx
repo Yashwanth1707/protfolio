@@ -1,18 +1,27 @@
 import { useState, useEffect } from 'react'
-import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion'
-import { LuMenu, LuX } from 'react-icons/lu'
+import { motion, useScroll, useSpring } from 'framer-motion'
+import { Menu, ArrowUpRight } from 'lucide-react'
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+  SheetTrigger,
+} from '@/components/ui/sheet'
 
 const navItems = [
-  { name: 'Projects', href: '#projects', id: 'projects', accent: 'bg-sky-400' },
-  { name: 'About', href: '#about', id: 'about', accent: 'bg-emerald-400' },
-  { name: 'Skills', href: '#skills', id: 'skills', accent: 'bg-indigo-400' },
-  { name: 'Services', href: '#services', id: 'services', accent: 'bg-teal-400' },
+  { name: 'Projects', index: '01', href: '#projects', id: 'projects' },
+  { name: 'About', index: '02', href: '#about', id: 'about' },
+  { name: 'Skills', index: '03', href: '#skills', id: 'skills' },
+  { name: 'Services', index: '04', href: '#services', id: 'services' },
 ]
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [activeId, setActiveId] = useState('')
+  const [hoveredId, setHoveredId] = useState(null)
 
   const { scrollYProgress } = useScroll()
   const scaleX = useSpring(scrollYProgress, {
@@ -22,7 +31,7 @@ const Navbar = () => {
   })
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 32)
+    const handleScroll = () => setScrolled(window.scrollY > 24)
     handleScroll()
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
@@ -45,49 +54,60 @@ const Navbar = () => {
     return () => observer.disconnect()
   }, [])
 
+  const underlineId = hoveredId ?? (navItems.some((item) => item.id === activeId) ? activeId : null)
+
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-colors duration-200 ${
-        scrolled || isOpen
-          ? 'bg-[#090B10]/80 backdrop-blur-md border-b border-white/10'
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? 'glass-nav border-b border-white/[0.08]'
           : 'bg-transparent border-b border-transparent'
       }`}
     >
+      {/* Ultra-thin glowing blue scroll progress hairline */}
       <motion.div
         aria-hidden="true"
-        className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-sky-400 via-indigo-400 to-teal-400 origin-left pointer-events-none shadow-[0_0_10px_rgba(56,189,248,0.55)]"
+        className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#0284C7] via-[#7DD3FC] to-[#818CF8] origin-left pointer-events-none shadow-[0_0_10px_rgba(56,189,248,0.65)]"
         style={{ scaleX }}
       />
 
-      <div className="max-w-6xl mx-auto px-5 sm:px-6 md:px-10 h-16 md:h-20 flex items-center justify-between gap-6 md:gap-8">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 md:px-10 h-16 md:h-20 flex items-center justify-between gap-6">
+        {/* Clean gradient wordmark */}
         <a
           href="#home"
-          className="font-display text-lg font-semibold tracking-tight text-slate-100 hover:text-white transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70 rounded"
+          className="font-display text-lg sm:text-[19px] font-bold tracking-tight name-flow-gradient whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
         >
           Yashwanth G
         </a>
 
+        {/* Clean, airy horizontal links with gliding sky-blue underline */}
         <nav
           aria-label="Primary navigation"
+          onMouseLeave={() => setHoveredId(null)}
           className="hidden md:flex items-center gap-8"
         >
           {navItems.map((item) => {
+            const isHighlighted = underlineId === item.id
             const isActive = activeId === item.id
             return (
               <a
                 key={item.name}
                 href={item.href}
-                className={`relative text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 py-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70 rounded ${
-                  isActive ? 'text-white' : 'text-slate-400 hover:text-slate-100'
+                onMouseEnter={() => setHoveredId(item.id)}
+                onFocus={() => setHoveredId(item.id)}
+                className={`relative py-2 text-sm font-medium tracking-[0.01em] transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm ${
+                  isHighlighted || isActive
+                    ? 'text-white'
+                    : 'text-slate-400 hover:text-white'
                 }`}
               >
                 {item.name}
-                {isActive && (
+                {isHighlighted && (
                   <motion.span
-                    layoutId="nav-active-underline"
+                    layoutId="nav-active-line"
                     aria-hidden="true"
-                    transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-                    className={`absolute left-0 right-0 bottom-0 h-[2px] rounded-full ${item.accent}`}
+                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-gradient-to-r from-[#38BDF8] via-[#7DD3FC] to-[#818CF8] shadow-[0_0_10px_rgba(56,189,248,0.75)]"
                   />
                 )}
               </a>
@@ -95,87 +115,90 @@ const Navbar = () => {
           })}
         </nav>
 
+        {/* Right actions: sleek CTA + minimal mobile menu button */}
         <div className="flex items-center gap-3 shrink-0">
-          <motion.a
+          <a
             href="#contact"
-            whileHover={{ y: -1 }}
-            whileTap={{ scale: 0.97 }}
-            className="hidden md:inline-flex items-center justify-center px-5 py-2 text-sm font-semibold text-white bg-sky-600 hover:bg-sky-500 transition-colors duration-150 rounded-full whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#090B10]"
+            className="gloss-sheen hidden md:inline-flex items-center gap-1.5 h-9 px-5 rounded-full bg-gradient-to-r from-[#0284C7] via-[#0EA5E9] to-[#2563EB] border border-sky-300/35 text-sm font-medium text-white hover:brightness-110 transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            Hire / Contact
-          </motion.a>
+            <span>Hire / Contact</span>
+            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </a>
 
-          <button
-            type="button"
-            className="md:hidden inline-flex items-center justify-center w-11 h-11 text-slate-200 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded-md"
-            onClick={() => setIsOpen((prev) => !prev)}
-            aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={isOpen}
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              {isOpen ? (
-                <motion.span
-                  key="close"
-                  initial={{ rotate: -90, opacity: 0 }}
-                  animate={{ rotate: 0, opacity: 1 }}
-                  exit={{ rotate: 90, opacity: 0 }}
-                  transition={{ duration: 0.16 }}
-                >
-                  <LuX className="w-5 h-5 text-sky-300" />
-                </motion.span>
-              ) : (
-                <motion.span
-                  key="menu"
-                  initial={{ rotate: 90, opacity: 0 }}
-                  animate={{ rotate: 0, opacity: 1 }}
-                  exit={{ rotate: -90, opacity: 0 }}
-                  transition={{ duration: 0.16 }}
-                >
-                  <LuMenu className="w-5 h-5 text-sky-300" />
-                </motion.span>
-              )}
-            </AnimatePresence>
-          </button>
-        </div>
-      </div>
+          <Sheet open={isOpen} onOpenChange={setIsOpen}>
+            <SheetTrigger asChild>
+              <button
+                type="button"
+                className="md:hidden gloss-icon-tile inline-flex items-center justify-center w-10 h-10 rounded-xl border border-white/15 text-slate-100 hover:text-white hover:border-sky-300/45 transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                aria-label="Open navigation menu"
+              >
+                <Menu className="relative z-10 h-5 w-5" aria-hidden="true" />
+              </button>
+            </SheetTrigger>
+            <SheetContent className="bg-black/95 backdrop-blur-2xl border-l border-white/10 p-6 sm:p-7">
+              <SheetHeader className="pr-12">
+                <SheetTitle className="name-flow-gradient text-xl font-bold tracking-tight">
+                  Yashwanth G
+                </SheetTitle>
+                <SheetDescription className="text-slate-400">
+                  Freelance &amp; contract developer · India
+                </SheetDescription>
+              </SheetHeader>
 
-      <AnimatePresence>
-        {isOpen && (
-          <motion.nav
-            aria-label="Mobile navigation"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-            className="md:hidden overflow-hidden border-t border-white/10 bg-[#090B10]/95 backdrop-blur-md"
-          >
-            <div className="px-5 py-5 flex flex-col divide-y divide-white/10">
-              {navItems.map((item, idx) => (
-                <motion.a
-                  key={item.name}
-                  href={item.href}
-                  initial={{ opacity: 0, x: -12 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: idx * 0.04, duration: 0.22 }}
-                  className="py-3.5 text-base font-medium text-slate-200 hover:text-white transition-colors"
-                  onClick={() => setIsOpen(false)}
-                >
-                  {item.name}
-                </motion.a>
-              ))}
-              <div className="pt-4">
+              <nav
+                aria-label="Mobile navigation"
+                className="mt-8 border-t border-white/10 flex flex-col"
+              >
+                {navItems.map((item) => {
+                  const isActive = activeId === item.id
+                  return (
+                    <a
+                      key={item.name}
+                      href={item.href}
+                      onClick={() => setIsOpen(false)}
+                      className={`group flex items-center justify-between py-4 border-b border-white/10 transition-colors ${
+                        isActive
+                          ? 'text-white'
+                          : 'text-slate-300 hover:text-white'
+                      }`}
+                    >
+                      <span className="flex items-baseline gap-3.5">
+                        <span
+                          className={`font-mono text-xs tabular-nums transition-colors ${
+                            isActive ? 'text-sky-400' : 'text-slate-500 group-hover:text-sky-400'
+                          }`}
+                        >
+                          {item.index}
+                        </span>
+                        <span className="font-display text-xl font-medium tracking-tight">
+                          {item.name}
+                        </span>
+                      </span>
+                      <ArrowUpRight
+                        className={`w-4 h-4 transition-all duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
+                          isActive ? 'text-sky-400' : 'text-slate-500 group-hover:text-sky-300'
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </a>
+                  )
+                })}
+              </nav>
+
+              <div className="mt-auto pt-8">
                 <a
                   href="#contact"
-                  className="inline-flex w-full items-center justify-center py-3 px-5 text-sm font-semibold text-white bg-sky-600 rounded-full hover:bg-sky-500 transition-colors"
                   onClick={() => setIsOpen(false)}
+                  className="gloss-sheen w-full h-12 rounded-full bg-gradient-to-r from-[#0284C7] via-[#0EA5E9] to-[#2563EB] border border-sky-300/35 inline-flex items-center justify-center gap-2 text-sm font-semibold text-white hover:brightness-110 transition-all"
                 >
-                  Hire / Contact
+                  <span>Hire / Contact</span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 </a>
               </div>
-            </div>
-          </motion.nav>
-        )}
-      </AnimatePresence>
+            </SheetContent>
+          </Sheet>
+        </div>
+      </div>
     </header>
   )
 }

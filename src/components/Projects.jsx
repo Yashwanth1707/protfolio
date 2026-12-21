@@ -1,13 +1,23 @@
 import { useState, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
-  LuPlus,
-  LuMinus,
-  LuLayers,
-  LuChartColumn,
-  LuMessageSquare,
-  LuWorkflow,
-} from 'react-icons/lu'
+  Plus,
+  Minus,
+  Layers,
+  BarChart3,
+  MessageSquare,
+  Workflow,
+} from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { MediaFrame } from '@/components/ui/media-frame'
+import { usePointerGlow } from '@/lib/usePointerGlow'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from '@/components/ui/dialog'
 import erpImage from '../assets/images/project_erp_portal_1797831172520.jpg'
 import marketingImage from '../assets/images/project_adops_dashboard_1797831173129.jpg'
 import whatsappImage from '../assets/images/project_whatsapp_sales_1797831171804.jpg'
@@ -17,12 +27,7 @@ const projectsData = [
   {
     id: 'institutional-erp',
     index: '01',
-    icon: LuLayers,
-    accentHex: '#38BDF8',
-    spotColor: 'rgba(56, 189, 248, 0.11)',
-    textAccent: 'text-sky-400',
-    badgeBg: 'bg-sky-500/15',
-    bulletBg: 'bg-sky-400',
+    icon: Layers,
     title: 'Institutional ERP & Innovation Portal',
     category: 'Enterprise Web Platform',
     stack: ['React', 'Express', 'PostgreSQL', 'BYTEA Media Storage'],
@@ -48,12 +53,7 @@ const projectsData = [
   {
     id: 'marketing-control-plane',
     index: '02',
-    icon: LuChartColumn,
-    accentHex: '#818CF8',
-    spotColor: 'rgba(129, 140, 248, 0.12)',
-    textAccent: 'text-indigo-400',
-    badgeBg: 'bg-indigo-500/15',
-    bulletBg: 'bg-indigo-400',
+    icon: BarChart3,
     title: 'Unified Marketing & Ad Operations Control Plane',
     category: 'Marketing Solutions Dashboard',
     stack: ['React', 'Java / Node.js', 'PostgreSQL', 'AdMob & Ad Manager APIs'],
@@ -79,12 +79,7 @@ const projectsData = [
   {
     id: 'sales-whatsapp-automation',
     index: '03',
-    icon: LuMessageSquare,
-    accentHex: '#34D399',
-    spotColor: 'rgba(52, 211, 153, 0.11)',
-    textAccent: 'text-emerald-400',
-    badgeBg: 'bg-emerald-500/15',
-    bulletBg: 'bg-emerald-400',
+    icon: MessageSquare,
     title: 'Sales Tracking & WhatsApp Automation Dashboard',
     category: 'Automation & Marketing Intelligence',
     stack: ['React Native', 'Express', 'PostgreSQL', 'Docker', 'OpenWA (Baileys)'],
@@ -110,12 +105,7 @@ const projectsData = [
   {
     id: 'workflow-automation-advisory',
     index: '04',
-    icon: LuWorkflow,
-    accentHex: '#2DD4BF',
-    spotColor: 'rgba(45, 212, 191, 0.11)',
-    textAccent: 'text-teal-400',
-    badgeBg: 'bg-teal-500/15',
-    bulletBg: 'bg-teal-400',
+    icon: Workflow,
     title: 'Workflow Automation Advisory & Implementation',
     category: 'Systems Architecture & AI Integration',
     stack: ['REST Webhooks', 'Node.js', 'PostgreSQL', 'Self-Hosted LLMs'],
@@ -140,9 +130,11 @@ const projectsData = [
   },
 ]
 
-const ProjectRow = ({ project, isExpanded, onToggle, index }) => {
-  const [imgError, setImgError] = useState(false)
+const easeEditorial = [0.16, 1, 0.3, 1]
+
+const ProjectRow = ({ project, isExpanded, onToggle, onInspect, index }) => {
   const Icon = project.icon
+  const handlePanelGlow = usePointerGlow()
 
   const handleMouseMove = useCallback((event) => {
     const rect = event.currentTarget.getBoundingClientRect()
@@ -154,61 +146,49 @@ const ProjectRow = ({ project, isExpanded, onToggle, index }) => {
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 22 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{
-        duration: 0.6,
-        delay: index * 0.05,
-        ease: [0.16, 1, 0.3, 1],
-      }}
+      transition={{ duration: 0.55, delay: index * 0.04, ease: easeEditorial }}
       onMouseMove={handleMouseMove}
-      style={{ '--spot-color': project.spotColor }}
-      className="project-spotlight group border-t border-white/10 last:border-b"
+      className="project-spotlight group border-t border-border last:border-b"
     >
       <button
         type="button"
         onClick={onToggle}
         aria-expanded={isExpanded}
         aria-controls={panelId}
-        className="w-full text-left py-8 sm:py-10 md:py-14 px-2 sm:px-3 md:px-4 -mx-2 sm:-mx-3 md:-mx-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70 rounded-sm cursor-pointer"
+        className="w-full text-left py-8 sm:py-10 md:py-12 px-1 sm:px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md cursor-pointer"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-12 items-start">
           <div className="lg:col-span-5 flex flex-col gap-3 min-w-0">
-            <div className="flex items-center gap-3 text-xs sm:text-sm text-slate-300">
-              <span
-                className={`w-8 h-8 rounded-lg border border-white/10 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105 ${project.badgeBg}`}
-                style={{ color: project.accentHex }}
-              >
-                <Icon className="w-4 h-4" aria-hidden="true" />
+            <div className="flex items-center gap-3 text-xs sm:text-sm text-muted-foreground">
+              <span className="gloss-icon-tile w-8 h-8 rounded-lg border border-white/18 flex items-center justify-center shrink-0 text-sky-300 transition-all duration-150 group-hover:border-sky-300/50 group-hover:scale-105">
+                <Icon className="relative z-10 w-4 h-4" aria-hidden="true" />
               </span>
-              <span className={`font-mono tabular-nums font-medium shrink-0 ${project.textAccent}`}>
+              <span className="font-mono tabular-nums font-medium shrink-0 text-sky-400">
                 {project.index}
               </span>
-              <span aria-hidden="true" className="text-slate-600">
+              <span aria-hidden="true" className="text-white/20">
                 ·
               </span>
-              <span className="tracking-wide truncate text-slate-400">
-                {project.category}
-              </span>
+              <span className="truncate text-muted-foreground">{project.category}</span>
             </div>
 
-            <h3 className="font-display text-2xl sm:text-[1.75rem] md:text-3xl font-semibold text-slate-50 leading-tight tracking-tight transition-transform duration-200 ease-out group-hover:translate-x-2 text-balance">
+            <h3 className="font-display text-2xl sm:text-[1.75rem] md:text-3xl font-semibold text-foreground leading-tight tracking-tight transition-transform duration-200 ease-out group-hover:translate-x-1.5 text-balance">
               {project.title}
             </h3>
 
-            <span
-              className={`inline-flex items-center gap-2 text-xs font-medium transition-colors mt-1 w-fit min-h-[28px] ${project.textAccent}`}
-            >
+            <span className="inline-flex items-center gap-2 text-xs font-medium text-sky-300 group-hover:text-sky-200 transition-colors mt-1 w-fit min-h-[28px]">
               <motion.span
                 animate={{ rotate: isExpanded ? 180 : 0 }}
-                transition={{ duration: 0.22 }}
+                transition={{ duration: 0.2 }}
                 className="inline-flex"
               >
                 {isExpanded ? (
-                  <LuMinus className="w-3.5 h-3.5" aria-hidden="true" />
+                  <Minus className="w-3.5 h-3.5" aria-hidden="true" />
                 ) : (
-                  <LuPlus className="w-3.5 h-3.5" aria-hidden="true" />
+                  <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                 )}
               </motion.span>
               {isExpanded ? 'Hide architecture & impact' : 'Inspect architecture & impact'}
@@ -220,19 +200,17 @@ const ProjectRow = ({ project, isExpanded, onToggle, index }) => {
               {project.description}
             </p>
 
-            <p className="text-sm md:text-[15px] text-slate-100 leading-relaxed">
-              <span className={`font-semibold mr-2 ${project.textAccent}`}>
-                Key outcome:
-              </span>
+            <p className="text-sm md:text-[15px] text-foreground leading-relaxed">
+              <span className="font-semibold mr-2 text-sky-400">Key outcome:</span>
               {project.highlight}
             </p>
 
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs font-mono text-slate-400 pt-1">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs font-mono text-muted-foreground pt-1">
               {project.stack.map((tech, techIdx) => (
                 <span key={tech} className="inline-flex items-center gap-2.5">
                   <span className="whitespace-nowrap">{tech}</span>
                   {techIdx < project.stack.length - 1 && (
-                    <span aria-hidden="true" className="text-slate-700">
+                    <span aria-hidden="true" className="text-white/20">
                       ·
                     </span>
                   )}
@@ -252,40 +230,37 @@ const ProjectRow = ({ project, isExpanded, onToggle, index }) => {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.34, ease: easeEditorial }}
             className="overflow-hidden"
           >
-            <div className="pb-10 sm:pb-12 pt-2 grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-8 lg:gap-12 items-start">
-              <div className="lg:col-span-5">
-                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg bg-[#0F131C] border border-white/10 shadow-xl shadow-black/35">
-                  {!imgError ? (
-                    <motion.img
-                      initial={{ scale: 1.05, opacity: 0.7 }}
-                      animate={{ scale: 1, opacity: 0.96 }}
-                      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                      src={project.image}
-                      alt={project.imageAlt}
-                      referrerPolicy="no-referrer"
-                      onError={() => setImgError(true)}
-                      className="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-[1.03]"
+            <div className="pb-10 sm:pb-12 pt-2 px-1 sm:px-2">
+              <div
+                onPointerMove={handlePanelGlow}
+                className="glass-surface gloss-glare rounded-2xl border border-white/12 p-5 sm:p-6 md:p-7 grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-8 lg:gap-10 items-start"
+              >
+                <div className="relative z-10 lg:col-span-5">
+                  <MediaFrame
+                    src={project.image}
+                    alt={project.imageAlt}
+                    fallbackLabel={`${project.index} · ${project.category}`}
+                    onInspect={() => onInspect(project)}
+                    inspectLabel={`Open enlarged preview of ${project.title}`}
+                    className="aspect-[16/9]"
+                    imgClassName="transition-transform duration-500 group-hover/media:scale-[1.03]"
+                  >
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-background/50 via-transparent to-transparent pointer-events-none"
                     />
-                  ) : (
-                    <div className="w-full h-full bg-[#0F131C] flex items-end p-5">
-                      <span className="font-mono text-xs text-slate-400">
-                        {project.index} · {project.category}
-                      </span>
-                    </div>
-                  )}
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#090B10]/50 via-transparent to-transparent pointer-events-none"
-                  />
+                  </MediaFrame>
+                  <p className="mt-2.5 text-xs font-mono text-muted-foreground">
+                    Click image to expand fullscreen preview
+                  </p>
                 </div>
-              </div>
 
-              <div className="lg:col-span-7 space-y-5 sm:space-y-6">
+                <div className="relative z-10 lg:col-span-7 space-y-5 sm:space-y-6">
                 <div>
-                  <h4 className={`font-mono text-xs mb-2 ${project.textAccent}`}>
+                  <h4 className="font-mono text-xs text-sky-400 mb-2">
                     Architecture overview
                   </h4>
                   <p className="text-sm md:text-[15px] text-slate-300 leading-relaxed max-w-[66ch]">
@@ -294,7 +269,7 @@ const ProjectRow = ({ project, isExpanded, onToggle, index }) => {
                 </div>
 
                 <div>
-                  <h4 className={`font-mono text-xs mb-2.5 ${project.textAccent}`}>
+                  <h4 className="font-mono text-xs text-sky-400 mb-2.5">
                     Core system modules
                   </h4>
                   <ul className="space-y-2 text-sm text-slate-300 leading-relaxed">
@@ -302,7 +277,7 @@ const ProjectRow = ({ project, isExpanded, onToggle, index }) => {
                       <li key={item} className="flex items-start gap-3">
                         <span
                           aria-hidden="true"
-                          className={`mt-2 h-1.5 w-1.5 rounded-full shrink-0 ${project.bulletBg}`}
+                          className="mt-2 h-1.5 w-1.5 rounded-full shrink-0 bg-sky-400"
                         />
                         <span>{item}</span>
                       </li>
@@ -310,13 +285,14 @@ const ProjectRow = ({ project, isExpanded, onToggle, index }) => {
                   </ul>
                 </div>
 
-                <div className="pt-4 border-t border-white/10">
-                  <h4 className={`font-mono text-xs mb-1.5 ${project.textAccent}`}>
+                <div className="pt-4 border-t border-border">
+                  <h4 className="font-mono text-xs text-sky-400 mb-1.5">
                     Operational impact
                   </h4>
-                  <p className="text-sm text-slate-100 leading-relaxed max-w-[66ch]">
+                  <p className="text-sm text-foreground leading-relaxed max-w-[66ch]">
                     {project.architecture.outcome}
                   </p>
+                </div>
                 </div>
               </div>
             </div>
@@ -329,6 +305,7 @@ const ProjectRow = ({ project, isExpanded, onToggle, index }) => {
 
 const Projects = () => {
   const [expandedIds, setExpandedIds] = useState([projectsData[0].id])
+  const [lightboxProject, setLightboxProject] = useState(null)
 
   const allExpanded = expandedIds.length === projectsData.length
 
@@ -343,49 +320,47 @@ const Projects = () => {
   }
 
   return (
-    <section
-      id="projects"
-      className="py-20 sm:py-24 md:py-32 border-t border-white/10"
-    >
+    <section id="projects" className="py-20 sm:py-24 md:py-32 border-t border-border">
       <div className="max-w-6xl mx-auto px-5 sm:px-6 md:px-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-14 md:mb-20"
+          transition={{ duration: 0.55, ease: easeEditorial }}
+          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-14 md:mb-16"
         >
           <div>
             <p className="font-mono text-xs text-sky-400 mb-3">
               Selected work · 01 — 04
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold text-slate-50 tracking-tight text-balance">
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold name-flow-gradient tracking-tight text-balance pb-1">
               Systems engineered for real operations
             </h2>
           </div>
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-4 md:flex-col md:items-end md:gap-3">
-            <p className="text-sm text-slate-400 max-w-[36ch] leading-relaxed md:text-right">
+            <p className="text-sm text-muted-foreground max-w-[36ch] leading-relaxed md:text-right">
               Select any entry to expand its architecture breakdown, core modules,
               and operational impact.
             </p>
-            <button
-              type="button"
+            <Button
+              variant="outline"
+              size="sm"
               onClick={toggleAll}
-              className="inline-flex items-center gap-2 text-xs font-mono text-sky-300 hover:text-white transition-colors w-fit py-1.5 border-b border-sky-400/40 hover:border-sky-400 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded-sm"
+              className="rounded-lg font-mono text-sky-300 border-sky-400/25 hover:bg-sky-500/10 hover:text-sky-200 w-fit"
             >
               {allExpanded ? (
                 <>
-                  <LuMinus className="w-3.5 h-3.5" aria-hidden="true" />
+                  <Minus className="w-3.5 h-3.5" aria-hidden="true" />
                   Collapse all details
                 </>
               ) : (
                 <>
-                  <LuPlus className="w-3.5 h-3.5" aria-hidden="true" />
+                  <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                   Expand all details
                 </>
               )}
-            </button>
+            </Button>
           </div>
         </motion.div>
 
@@ -397,10 +372,40 @@ const Projects = () => {
               index={idx}
               isExpanded={expandedIds.includes(project.id)}
               onToggle={() => toggleProject(project.id)}
+              onInspect={setLightboxProject}
             />
           ))}
         </div>
       </div>
+
+      {/* Accessible Fullscreen Lightbox Dialog */}
+      <Dialog
+        open={Boolean(lightboxProject)}
+        onOpenChange={(open) => {
+          if (!open) setLightboxProject(null)
+        }}
+      >
+        <DialogContent>
+          {lightboxProject && (
+            <>
+              <DialogHeader>
+                <p className="font-mono text-xs text-sky-400 tabular-nums">
+                  {lightboxProject.index} · {lightboxProject.category}
+                </p>
+                <DialogTitle>{lightboxProject.title}</DialogTitle>
+                <DialogDescription>{lightboxProject.highlight}</DialogDescription>
+              </DialogHeader>
+
+              <MediaFrame
+                src={lightboxProject.image}
+                alt={lightboxProject.imageAlt}
+                fallbackLabel={`${lightboxProject.index} · ${lightboxProject.category}`}
+                className="aspect-[16/9] border-border shadow-none"
+              />
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
     </section>
   )
 }

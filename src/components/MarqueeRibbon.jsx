@@ -8,20 +8,20 @@ import {
   SiMysql,
 } from 'react-icons/si'
 import { FaAws } from 'react-icons/fa6'
-import { LuBrainCircuit, LuSparkles, LuWebhook, LuCpu } from 'react-icons/lu'
+import { BrainCircuit, Sparkles, Webhook, Cpu } from 'lucide-react'
 
 const capabilities = [
   { name: 'React', icon: SiReact, color: '#61DAFB' },
   { name: 'Node.js & Express', icon: SiNodedotjs, color: '#4ADE80' },
   { name: 'PostgreSQL', icon: SiPostgresql, color: '#60A5FA' },
-  { name: 'Agentic Automations', icon: LuBrainCircuit, color: '#818CF8' },
-  { name: 'AI Data Analysis', icon: LuSparkles, color: '#2DD4BF' },
+  { name: 'Agentic Automations', icon: BrainCircuit, color: '#38BDF8' },
+  { name: 'AI Data Analysis', icon: Sparkles, color: '#2DD4BF' },
   { name: 'React Native', icon: SiReact, color: '#38BDF8' },
   { name: 'Flutter', icon: SiFlutter, color: '#54C5F8' },
   { name: 'Java & Spring Boot', icon: SiSpringboot, color: '#4ADE80' },
   { name: 'Docker', icon: SiDocker, color: '#38BDF8' },
-  { name: 'Self-Hosted LLMs', icon: LuCpu, color: '#34D399' },
-  { name: 'REST Webhooks', icon: LuWebhook, color: '#818CF8' },
+  { name: 'Self-Hosted LLMs', icon: Cpu, color: '#34D399' },
+  { name: 'REST Webhooks', icon: Webhook, color: '#818CF8' },
   { name: 'MySQL', icon: SiMysql, color: '#22D3EE' },
   { name: 'AWS', icon: FaAws, color: '#EAB308' },
 ]
@@ -30,7 +30,7 @@ const MarqueeRibbon = () => {
   return (
     <div
       aria-label="Core engineering disciplines"
-      className="marquee-wrapper overflow-hidden border-y border-white/10 bg-[#0D1018]/70 backdrop-blur-sm py-4 md:py-5 select-none"
+      className="marquee-wrapper glass-surface overflow-hidden border-y border-white/10 py-4 md:py-5 select-none"
     >
       <div className="marquee-track flex items-center">
         {[0, 1].map((dup) => (
@@ -44,15 +44,16 @@ const MarqueeRibbon = () => {
               return (
                 <span
                   key={`${dup}-${item.name}`}
-                  className="group inline-flex items-center gap-2.5 px-6 text-xs md:text-sm font-mono text-slate-300 whitespace-nowrap tracking-wide hover:text-white transition-colors"
+                  className="group inline-flex items-center gap-2.5 px-6 text-xs md:text-sm font-mono text-muted-foreground whitespace-nowrap tracking-wide hover:text-white transition-colors"
                 >
-                  <Icon
-                    className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:scale-120"
+                  <span
+                    className="gloss-icon-tile w-7 h-7 rounded-lg border border-white/15 flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-110 group-hover:border-sky-300/45"
                     style={{ color: item.color }}
-                    aria-hidden="true"
-                  />
+                  >
+                    <Icon className="relative z-10 w-3.5 h-3.5" aria-hidden="true" />
+                  </span>
                   <span>{item.name}</span>
-                  <span aria-hidden="true" className="text-slate-700 ml-3">
+                  <span aria-hidden="true" className="text-white/15 ml-3">
                     ·
                   </span>
                 </span>

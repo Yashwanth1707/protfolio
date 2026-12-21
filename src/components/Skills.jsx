@@ -21,15 +21,16 @@ import {
 } from 'react-icons/si'
 import { FaAws, FaJava, FaCss3Alt } from 'react-icons/fa6'
 import {
-  LuBrainCircuit,
-  LuSparkles,
-  LuCpu,
-  LuActivity,
-  LuShieldCheck,
-  LuWebhook,
-  LuDatabase,
-  LuHardDrive,
-} from 'react-icons/lu'
+  BrainCircuit,
+  Sparkles,
+  Cpu,
+  Activity,
+  ShieldCheck,
+  Webhook,
+  Database,
+  HardDrive,
+} from 'lucide-react'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
 const filterTabs = [
   { id: 'all', label: 'All Stack' },
@@ -38,27 +39,25 @@ const filterTabs = [
   { id: 'backend', label: 'Backend & Infra' },
 ]
 
-/* Zero red/rose/pink hues — calm, realistic engineering brand tones */
+/* Zero red/rose/pink hues — official brand tones preserved only on technology glyphs */
 const skillGroups = [
   {
     index: '01',
     discipline: 'Agentic AI & Automation',
     group: 'ai',
-    indexColor: 'text-indigo-400',
     items: [
-      { name: 'Agentic Workflows', icon: LuBrainCircuit, color: '#818CF8' },
-      { name: 'AI Data Analysis', icon: LuSparkles, color: '#2DD4BF' },
-      { name: 'Self-Hosted LLMs', icon: LuCpu, color: '#34D399' },
-      { name: 'Root-Cause Diagnostics', icon: LuActivity, color: '#38BDF8' },
-      { name: 'Human-in-the-Loop Gates', icon: LuShieldCheck, color: '#60A5FA' },
-      { name: 'REST Webhooks', icon: LuWebhook, color: '#A5B4FC' },
+      { name: 'Agentic Workflows', icon: BrainCircuit, color: '#38BDF8' },
+      { name: 'AI Data Analysis', icon: Sparkles, color: '#2DD4BF' },
+      { name: 'Self-Hosted LLMs', icon: Cpu, color: '#34D399' },
+      { name: 'Root-Cause Diagnostics', icon: Activity, color: '#38BDF8' },
+      { name: 'Human-in-the-Loop Gates', icon: ShieldCheck, color: '#60A5FA' },
+      { name: 'REST Webhooks', icon: Webhook, color: '#818CF8' },
     ],
   },
   {
     index: '02',
     discipline: 'Frontend',
     group: 'client',
-    indexColor: 'text-sky-400',
     items: [
       { name: 'React', icon: SiReact, color: '#61DAFB' },
       { name: 'JavaScript', icon: SiJavascript, color: '#EAB308' },
@@ -70,7 +69,6 @@ const skillGroups = [
     index: '03',
     discipline: 'Mobile Development',
     group: 'client',
-    indexColor: 'text-emerald-400',
     items: [
       { name: 'React Native', icon: SiReact, color: '#61DAFB' },
       { name: 'Expo', icon: SiExpo, color: '#E2E8F0' },
@@ -81,7 +79,6 @@ const skillGroups = [
     index: '04',
     discipline: 'Backend & APIs',
     group: 'backend',
-    indexColor: 'text-teal-400',
     items: [
       { name: 'Node.js', icon: SiNodedotjs, color: '#4ADE80' },
       { name: 'Express', icon: SiExpress, color: '#CBD5E1' },
@@ -95,19 +92,17 @@ const skillGroups = [
     index: '05',
     discipline: 'Database & Storage',
     group: 'backend',
-    indexColor: 'text-cyan-400',
     items: [
       { name: 'PostgreSQL', icon: SiPostgresql, color: '#60A5FA' },
       { name: 'MySQL', icon: SiMysql, color: '#38BDF8' },
-      { name: 'SQL', icon: LuDatabase, color: '#22D3EE' },
-      { name: 'BYTEA Storage', icon: LuHardDrive, color: '#818CF8' },
+      { name: 'SQL', icon: Database, color: '#22D3EE' },
+      { name: 'BYTEA Storage', icon: HardDrive, color: '#818CF8' },
     ],
   },
   {
     index: '06',
     discipline: 'Cloud, Containers & Tooling',
     group: 'backend',
-    indexColor: 'text-sky-400',
     items: [
       { name: 'AWS', icon: FaAws, color: '#EAB308' },
       { name: 'Docker', icon: SiDocker, color: '#38BDF8' },
@@ -130,77 +125,74 @@ const Skills = () => {
       : skillGroups.filter((g) => g.group === activeTab)
 
   return (
-    <section
-      id="skills"
-      className="py-20 sm:py-24 md:py-32 border-t border-white/10"
-    >
+    <section id="skills" className="py-20 sm:py-24 md:py-32 border-t border-border">
       <div className="max-w-6xl mx-auto px-5 sm:px-6 md:px-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6, ease: easeEditorial }}
+          transition={{ duration: 0.55, ease: easeEditorial }}
           className="flex flex-col lg:flex-row lg:items-end justify-between gap-7 mb-10 sm:mb-12 md:mb-16"
         >
           <div>
-            <p className="font-mono text-xs text-indigo-400 mb-3">
+            <p className="font-mono text-xs text-sky-400 mb-3">
               Core technical stack
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold text-slate-50 tracking-tight">
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold name-flow-gradient tracking-tight">
               Technologies &amp; foundations
             </h2>
           </div>
 
-          <div
-            role="tablist"
-            aria-label="Filter skills by discipline"
-            className="flex flex-wrap items-center gap-1 p-1 bg-white/[0.04] backdrop-blur-sm rounded-lg border border-white/10 w-full sm:w-fit"
+          <Tabs
+            value={activeTab}
+            onValueChange={setActiveTab}
+            className="w-full sm:w-fit"
           >
-            {filterTabs.map((tab) => {
-              const isSelected = activeTab === tab.id
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`relative flex-1 sm:flex-none px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
-                    isSelected ? 'text-white' : 'text-slate-400 hover:text-slate-100'
-                  }`}
-                >
-                  {isSelected && (
-                    <motion.span
-                      layoutId="skills-active-pill"
-                      aria-hidden="true"
-                      transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                      className="absolute inset-0 bg-sky-600 rounded-md"
-                    />
-                  )}
-                  <span className="relative z-10">{tab.label}</span>
-                </button>
-              )
-            })}
-          </div>
+            <TabsList
+              aria-label="Filter skills by discipline"
+              className="w-full sm:w-auto overflow-x-auto justify-start"
+            >
+              {filterTabs.map((tab) => {
+                const isSelected = activeTab === tab.id
+                return (
+                  <TabsTrigger
+                    key={tab.id}
+                    value={tab.id}
+                    className="flex-1 sm:flex-none"
+                  >
+                    {isSelected && (
+                      <motion.span
+                        layoutId="skills-active-pill"
+                        aria-hidden="true"
+                        transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                        className="gloss-sheen absolute inset-0 rounded-md bg-gradient-to-b from-[#38BDF8] via-[#0284C7] to-[#0369A1] border border-sky-200/40"
+                      />
+                    )}
+                    <span className="relative z-10">{tab.label}</span>
+                  </TabsTrigger>
+                )
+              })}
+            </TabsList>
+          </Tabs>
         </motion.div>
 
-        <div className="border-t border-white/10 min-h-[240px]">
+        <div className="border-t border-border min-h-[240px]">
           <AnimatePresence mode="popLayout">
             {visibleGroups.map((group) => (
               <motion.div
                 key={group.discipline}
                 layout
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.3, ease: easeEditorial }}
-                className="group py-6 sm:py-7 md:py-8 border-b border-white/10 grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5 md:gap-8 items-start md:items-baseline hover:bg-white/[0.015] transition-colors px-2 -mx-2"
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.28, ease: easeEditorial }}
+                className="group py-6 sm:py-7 md:py-8 border-b border-border grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5 md:gap-8 items-start md:items-baseline hover:bg-white/[0.015] transition-colors px-1 sm:px-2"
               >
                 <div className="md:col-span-5 flex items-baseline gap-4 sm:gap-5">
-                  <span className={`font-mono text-xs tabular-nums shrink-0 ${group.indexColor}`}>
+                  <span className="font-mono text-xs tabular-nums shrink-0 text-sky-400">
                     {group.index}
                   </span>
-                  <h3 className="font-display text-lg sm:text-xl md:text-2xl font-medium text-slate-100 transition-transform duration-200 group-hover:translate-x-1.5">
+                  <h3 className="font-display text-lg sm:text-xl md:text-2xl font-medium text-foreground transition-transform duration-150 group-hover:translate-x-1">
                     {group.discipline}
                   </h3>
                 </div>
@@ -211,18 +203,15 @@ const Skills = () => {
                     return (
                       <motion.span
                         key={tech.name}
-                        whileHover={{ y: -2, scale: 1.03 }}
-                        transition={{ duration: 0.16, ease: easeEditorial }}
+                        whileHover={{ y: -1.5 }}
+                        transition={{ duration: 0.14, ease: easeEditorial }}
                         className="group/tech inline-flex items-center gap-2.5 whitespace-nowrap text-slate-200 hover:text-white transition-colors cursor-default"
                       >
                         <span
-                          className="w-8 h-8 rounded-lg border border-white/10 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover/tech:scale-110"
-                          style={{
-                            backgroundColor: `${tech.color}18`,
-                            color: tech.color,
-                          }}
+                          className="gloss-icon-tile w-8 h-8 rounded-lg border border-white/15 flex items-center justify-center shrink-0 transition-all duration-150 group-hover/tech:scale-105 group-hover/tech:border-sky-300/45"
+                          style={{ color: tech.color }}
                         >
-                          <TechIcon className="w-4 h-4" aria-hidden="true" />
+                          <TechIcon className="relative z-10 w-4 h-4" aria-hidden="true" />
                         </span>
                         <span className="font-medium">{tech.name}</span>
                       </motion.span>
