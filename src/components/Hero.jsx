@@ -2,13 +2,12 @@ import { useState, useEffect, useRef } from 'react'
 import {
   motion,
   AnimatePresence,
-  useMotionValue,
-  useSpring,
   useScroll,
   useTransform,
 } from 'framer-motion'
 import {
   ArrowDown,
+  ArrowUpRight,
   ChevronDown,
   Code2,
   Smartphone,
@@ -17,8 +16,7 @@ import {
   MapPin,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { MediaFrame } from '@/components/ui/media-frame'
-import devHeroCodingImg from '../assets/images/service_web_mobile_dev_1797831174580.jpg'
+import HeroShowcase from './HeroShowcase'
 
 const roles = [
   'Full Stack Developer · India',
@@ -36,6 +34,37 @@ const heroHighlights = [
 
 const easeEditorial = [0.16, 1, 0.3, 1]
 
+const AnimatedNumber = ({ target, suffix = '', pad = 0 }) => {
+  const [value, setValue] = useState(0)
+
+  useEffect(() => {
+    const mq = window.matchMedia?.('(prefers-reduced-motion: reduce)')
+    if (mq?.matches) {
+      setValue(target)
+      return
+    }
+    let frame
+    const duration = 1100
+    const start = performance.now()
+    const tick = (now) => {
+      const progress = Math.min((now - start) / duration, 1)
+      const eased = 1 - Math.pow(1 - progress, 3)
+      setValue(Math.round(eased * target))
+      if (progress < 1) frame = requestAnimationFrame(tick)
+    }
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [target])
+
+  const formatted = pad > 0 ? String(value).padStart(pad, '0') : String(value)
+  return (
+    <>
+      {formatted}
+      {suffix}
+    </>
+  )
+}
+
 const Hero = () => {
   const [roleIndex, setRoleIndex] = useState(0)
   const heroRef = useRef(null)
@@ -47,31 +76,12 @@ const Hero = () => {
     return () => clearInterval(interval)
   }, [])
 
-  const tiltX = useMotionValue(0)
-  const tiltY = useMotionValue(0)
-  const smoothTiltX = useSpring(tiltX, { stiffness: 180, damping: 24 })
-  const smoothTiltY = useSpring(tiltY, { stiffness: 180, damping: 24 })
-
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ['start start', 'end start'],
   })
-  const imageParallaxY = useTransform(scrollYProgress, [0, 1], ['0%', '8%'])
-  const imageScale = useTransform(scrollYProgress, [0, 1], [1, 1.05])
-  const contentParallaxY = useTransform(scrollYProgress, [0, 1], ['0%', '10%'])
-
-  const handleCardMove = (event) => {
-    const rect = event.currentTarget.getBoundingClientRect()
-    const px = (event.clientX - rect.left) / rect.width - 0.5
-    const py = (event.clientY - rect.top) / rect.height - 0.5
-    tiltY.set(px * 5)
-    tiltX.set(-py * 5)
-  }
-
-  const handleCardLeave = () => {
-    tiltX.set(0)
-    tiltY.set(0)
-  }
+  const contentParallaxY = useTransform(scrollYProgress, [0, 1], ['0%', '8%'])
+  const deckParallaxY = useTransform(scrollYProgress, [0, 1], ['0%', '-5%'])
 
   return (
     <section
@@ -79,31 +89,44 @@ const Hero = () => {
       ref={heroRef}
       className="relative min-h-[100svh] flex flex-col justify-between pt-24 sm:pt-28 md:pt-32 pb-10 sm:pb-12 overflow-hidden"
     >
+      {/* Subtle architectural perspective grid fading smoothly into pure black */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 opacity-[0.16] [background-image:linear-gradient(rgba(125,211,252,0.22)_1px,transparent_1px),linear-gradient(90deg,rgba(125,211,252,0.22)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_70%_58%_at_50%_26%,#000_22%,transparent_100%)]"
+      />
+
+      {/* Focused electric-blue spotlight horizon directly behind the Hero */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-[-10rem] left-1/2 -translate-x-1/2 w-[56rem] h-[28rem] rounded-full bg-gradient-to-b from-sky-400/20 via-blue-600/12 to-transparent blur-[110px]"
+      />
+
       <div className="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-6 md:px-10 my-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* Left column: monumental name, crisp hook & high-contrast CTAs */}
           <motion.div
             style={{ y: contentParallaxY }}
-            className="lg:col-span-7 flex flex-col justify-center min-w-0 will-change-transform"
+            className="lg:col-span-6 xl:col-span-6 flex flex-col justify-center min-w-0 will-change-transform"
           >
-            {/* Clean unboxed location & availability metadata (no pulsing dot) */}
+            {/* Clean location & engagement line */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: easeEditorial }}
-              className="flex items-center gap-2 mb-5 sm:mb-6 text-xs sm:text-sm text-muted-foreground"
+              className="flex items-center gap-2.5 mb-5 sm:mb-6 text-xs sm:text-sm text-slate-300"
             >
               <span className="gloss-icon-tile w-6 h-6 rounded-md border border-white/18 flex items-center justify-center shrink-0">
                 <MapPin className="relative z-10 w-3.5 h-3.5 text-sky-300" aria-hidden="true" />
               </span>
               <span className="font-medium">
-                India <span aria-hidden="true" className="mx-1.5 text-white/25">·</span> Open for freelance, contract &amp; remote roles
+                India <span aria-hidden="true" className="mx-1.5 text-white/25">·</span> Freelance, contract &amp; remote engineering
               </span>
             </motion.div>
 
-            {/* Monumental display name */}
-            <div className="mb-5">
-              <h1 className="font-display font-bold tracking-[-0.04em] leading-[0.96] text-[clamp(2.85rem,8vw,6.4rem)]">
-                <span className="block overflow-hidden pb-1">
+            {/* Monumental flowing gradient display name */}
+            <div className="mb-4 sm:mb-5">
+              <h1 className="font-display font-bold tracking-[-0.045em] leading-[0.94] text-[clamp(3rem,8.4vw,6.5rem)]">
+                <span className="block overflow-hidden pb-1.5">
                   <motion.span
                     className="block hero-name-gradient"
                     initial={{ y: '108%', opacity: 0 }}
@@ -115,7 +138,7 @@ const Hero = () => {
                 </span>
               </h1>
 
-              <div className="min-h-[2.25rem] sm:min-h-[2.75rem] mt-2.5 sm:mt-3 overflow-hidden flex items-center">
+              <div className="min-h-[2.25rem] sm:min-h-[2.75rem] mt-2 overflow-hidden flex items-center">
                 <AnimatePresence mode="wait">
                   <motion.p
                     key={roles[roleIndex]}
@@ -123,7 +146,7 @@ const Hero = () => {
                     animate={{ y: 0, opacity: 1 }}
                     exit={{ y: -16, opacity: 0 }}
                     transition={{ duration: 0.34, ease: easeEditorial }}
-                    className="font-display text-lg sm:text-2xl md:text-3xl font-semibold tracking-tight role-flow-gradient"
+                    className="font-display text-lg sm:text-2xl md:text-[1.75rem] font-semibold tracking-tight role-flow-gradient"
                   >
                     {roles[roleIndex]}
                   </motion.p>
@@ -131,49 +154,26 @@ const Hero = () => {
               </div>
             </div>
 
+            {/* Sharp, scannable value statement */}
             <motion.p
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.28, ease: easeEditorial }}
-              className="text-sm sm:text-base md:text-[17px] text-slate-300 leading-relaxed max-w-[54ch] mb-7"
+              transition={{ duration: 0.6, delay: 0.24, ease: easeEditorial }}
+              className="text-sm sm:text-base md:text-[17px] text-slate-300 leading-relaxed max-w-[50ch] mb-6 sm:mb-7"
             >
-              Independent software developer based in India with 3+ years of experience
-              building dependable web platforms, cross-platform mobile apps for all users,
-              and practical AI automations for startups, agencies, and contract engagements.
+              I turn complex operations into fast, calm software—shipping production
+              web platforms, mobile apps for all users, and practical AI automations
+              for startups and teams worldwide.
             </motion.p>
 
-            {/* Restrained discipline quick-jumps */}
+            {/* Primary & secondary high-contrast CTAs */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.36, ease: easeEditorial }}
-              className="flex flex-wrap items-center gap-x-5 gap-y-2.5 mb-8 sm:mb-9"
+              transition={{ duration: 0.55, delay: 0.34, ease: easeEditorial }}
+              className="flex flex-wrap items-center gap-3.5 sm:gap-4 mb-7 sm:mb-8"
             >
-              {heroHighlights.map((item) => {
-                const Icon = item.icon
-                return (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    className="group inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    <span className="gloss-icon-tile w-8 h-8 rounded-lg flex items-center justify-center border border-white/18 text-sky-300 transition-all duration-150 group-hover:border-sky-300/50 group-hover:scale-110">
-                      <Icon className="relative z-10 w-3.5 h-3.5" aria-hidden="true" />
-                    </span>
-                    <span>{item.label}</span>
-                  </a>
-                )
-              })}
-            </motion.div>
-
-            {/* Primary & secondary CTAs */}
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.44, ease: easeEditorial }}
-              className="flex flex-wrap items-center gap-5 sm:gap-6"
-            >
-              <Button asChild size="lg" className="group">
+              <Button asChild size="lg" className="group h-12 px-7 shadow-[0_14px_34px_-10px_rgba(14,165,233,0.65)]">
                 <a href="#projects">
                   View Selected Work
                   <ArrowDown
@@ -183,86 +183,84 @@ const Hero = () => {
                 </a>
               </Button>
 
-              <a
-                href="#contact"
-                className="group text-sm font-medium text-foreground/90 hover:text-sky-300 transition-colors py-1 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+              <Button
+                asChild
+                variant="outline"
+                size="lg"
+                className="group h-12 px-6 border-white/18 bg-white/[0.04] hover:bg-white/[0.09] hover:border-sky-300/45 text-white"
               >
-                Discuss a contract or project
-                <span
-                  aria-hidden="true"
-                  className="block h-px w-full bg-white/30 group-hover:bg-sky-400 transition-colors mt-1"
-                />
-              </a>
+                <a href="#contact">
+                  Start a Project
+                  <ArrowUpRight
+                    className="w-4 h-4 text-sky-300 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </a>
+              </Button>
+            </motion.div>
+
+            {/* Discipline quick-jumps with glossy icon tiles */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.42, ease: easeEditorial }}
+              className="flex flex-wrap items-center gap-x-5 gap-y-2.5"
+            >
+              {heroHighlights.map((item) => {
+                const Icon = item.icon
+                return (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    className="group inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-400 hover:text-white transition-colors whitespace-nowrap rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <span className="gloss-icon-tile w-8 h-8 rounded-lg flex items-center justify-center border border-white/18 text-sky-300 transition-all duration-150 group-hover:border-sky-300/55 group-hover:scale-110">
+                      <Icon className="relative z-10 w-3.5 h-3.5" aria-hidden="true" />
+                    </span>
+                    <span>{item.label}</span>
+                  </a>
+                )
+              })}
             </motion.div>
           </motion.div>
 
-          {/* Right column: framed workstation photo with shimmer loading, parallax & subtle tilt */}
+          {/* Right column: Interactive 3D stacked case-study showcase deck */}
           <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.98 }}
+            style={{ y: deckParallaxY }}
+            initial={{ opacity: 0, y: 26, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.78, delay: 0.18, ease: easeEditorial }}
-            className="lg:col-span-5 flex"
-            style={{ perspective: 1000 }}
+            transition={{ duration: 0.82, delay: 0.16, ease: easeEditorial }}
+            className="lg:col-span-6 xl:col-span-6 pt-10 lg:pt-4 pr-6 sm:pr-7 will-change-transform"
           >
-            <motion.div
-              onMouseMove={handleCardMove}
-              onMouseLeave={handleCardLeave}
-              style={{
-                rotateX: smoothTiltX,
-                rotateY: smoothTiltY,
-                transformStyle: 'preserve-3d',
-              }}
-              className="relative w-full will-change-transform"
-            >
-              {/* Breathing liquid prism color glow behind hero frame */}
-              <motion.div
-                aria-hidden="true"
-                animate={{ opacity: [0.35, 0.65, 0.35], scale: [0.96, 1.04, 0.96] }}
-                transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-                className="pointer-events-none absolute -inset-3 -z-10 rounded-3xl bg-gradient-to-tr from-sky-500/30 via-blue-600/25 to-teal-400/25 blur-2xl"
-              />
-              <MediaFrame
-                src={devHeroCodingImg}
-                alt="Yashwanth G full-stack web and mobile app development workstation"
-                fallbackLabel="Full Stack Engineering Workspace"
-                imgStyle={{ y: imageParallaxY, scale: imageScale }}
-                imgClassName="will-change-transform"
-                className="w-full aspect-[4/3] lg:aspect-auto lg:h-full min-h-[240px] sm:min-h-[290px] shadow-2xl shadow-black/65"
-              >
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent pointer-events-none"
-                />
-              </MediaFrame>
-            </motion.div>
+            <HeroShowcase />
           </motion.div>
         </div>
 
-        {/* Hairline summary strip with tabular numerals */}
+        {/* Glossy summary strip with smooth count-up numbers */}
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.52, ease: easeEditorial }}
-          className="mt-12 sm:mt-16 md:mt-20 pt-7 sm:pt-8 border-t border-border grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8"
+          transition={{ duration: 0.55, delay: 0.5, ease: easeEditorial }}
+          className="mt-12 sm:mt-14 md:mt-16 glass-surface rounded-2xl border border-white/12 px-5 sm:px-7 py-5 sm:py-6 grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8"
         >
-          <div>
-            <p className="font-mono text-xl sm:text-2xl md:text-3xl font-semibold text-foreground tabular-nums">
-              3+
+          <div className="md:border-r md:border-white/10 md:pr-6">
+            <p className="font-mono text-2xl sm:text-3xl font-semibold name-flow-gradient tabular-nums">
+              <AnimatedNumber target={3} suffix="+" />
             </p>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">
               Years shipping production apps
             </p>
           </div>
-          <div>
-            <p className="font-mono text-xl sm:text-2xl md:text-3xl font-semibold text-foreground tabular-nums">
-              04
+          <div className="md:border-r md:border-white/10 md:pr-6">
+            <p className="font-mono text-2xl sm:text-3xl font-semibold name-flow-gradient tabular-nums">
+              <AnimatedNumber target={4} pad={2} />
             </p>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">
               Featured system case studies
             </p>
           </div>
-          <div>
-            <p className="font-mono text-xl sm:text-2xl md:text-3xl font-semibold text-foreground">
+          <div className="md:border-r md:border-white/10 md:pr-6">
+            <p className="font-mono text-2xl sm:text-3xl font-semibold text-white">
               India
             </p>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">
@@ -270,7 +268,7 @@ const Hero = () => {
             </p>
           </div>
           <div>
-            <p className="font-mono text-xl sm:text-2xl md:text-3xl font-semibold text-foreground">
+            <p className="font-mono text-2xl sm:text-3xl font-semibold text-white">
               All Users
             </p>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1">
@@ -285,7 +283,7 @@ const Hero = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.85, duration: 0.5 }}
-          className="hidden lg:inline-flex items-center gap-2 text-xs font-mono text-muted-foreground hover:text-sky-300 transition-colors mt-8 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="hidden lg:inline-flex items-center gap-2 text-xs font-mono text-muted-foreground hover:text-sky-300 transition-colors mt-7 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <span>Scroll to explore</span>
           <motion.span
