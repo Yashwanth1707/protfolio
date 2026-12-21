@@ -16,9 +16,9 @@ const Navbar = () => {
 
   const { scrollYProgress } = useScroll()
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 220,
-    damping: 32,
-    restDelta: 0.001,
+    stiffness: 160,
+    damping: 30,
+    restDelta: 0.0005,
   })
 
   useEffect(() => {
@@ -55,7 +55,7 @@ const Navbar = () => {
     >
       <motion.div
         aria-hidden="true"
-        className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-sky-400 via-indigo-400 to-teal-400 origin-left pointer-events-none"
+        className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-sky-400 via-indigo-400 to-teal-400 origin-left pointer-events-none shadow-[0_0_10px_rgba(56,189,248,0.55)]"
         style={{ scaleX }}
       />
 

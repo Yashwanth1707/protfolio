@@ -9,7 +9,7 @@ const ScrollBackdrop = () => {
   const smooth = useSpring(scrollYProgress, {
     stiffness: 65,
     damping: 26,
-    restDelta: 0.001,
+    restDelta: 0.0005,
   })
 
   // Depth Layer 1: Top-left cool sapphire drift

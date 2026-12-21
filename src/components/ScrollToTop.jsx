@@ -3,15 +3,14 @@ import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion'
 import { LuArrowUp } from 'react-icons/lu'
 
 const RADIUS = 20
-const CIRCUMFERENCE = 2 * Math.PI * RADIUS
 
 const ScrollToTop = () => {
   const [visible, setVisible] = useState(false)
   const { scrollYProgress } = useScroll()
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 180,
+    stiffness: 160,
     damping: 30,
-    restDelta: 0.001,
+    restDelta: 0.0005,
   })
 
   useEffect(() => {
@@ -72,7 +71,6 @@ const ScrollToTop = () => {
               strokeLinecap="round"
               style={{
                 pathLength: smoothProgress,
-                strokeDasharray: CIRCUMFERENCE,
               }}
             />
           </svg>
