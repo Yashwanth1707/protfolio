@@ -5,15 +5,15 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #09090B;
-    color: #F4F4F5;
+    background-color: #090B10;
+    color: #F1F5F9;
     color-scheme: dark;
   }
 
   body {
     font-family: 'Manrope', system-ui, -apple-system, sans-serif;
-    background-color: #09090B;
-    color: #F4F4F5;
+    background-color: #090B10;
+    color: #F1F5F9;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
@@ -25,35 +25,27 @@
   }
 }
 
-/* Subtle hero ambient radial mesh glow */
-.hero-ambient {
-  background:
-    radial-gradient(62% 52% at 14% 16%, rgba(59, 130, 246, 0.16) 0%, rgba(59, 130, 246, 0) 70%),
-    radial-gradient(48% 44% at 86% 22%, rgba(148, 163, 184, 0.10) 0%, rgba(148, 163, 184, 0) 68%),
-    radial-gradient(55% 40% at 50% 100%, rgba(30, 58, 95, 0.14) 0%, rgba(9, 9, 11, 0) 75%);
-}
-
-/* Subtle grain overlay for editorial depth */
+/* Subtle architectural dot grain overlay */
 .editorial-grain {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
-  background-size: 26px 26px;
+  background-image: radial-gradient(rgba(226, 232, 240, 0.04) 1px, transparent 0);
+  background-size: 28px 28px;
 }
 
-/* Smooth GPU-only highlight sweep for Yashwanth G display wordmark */
+/* Restrained, realistic silver-to-sky sheen for Yashwanth G display wordmark */
 .hero-name-gradient {
   background: linear-gradient(
-    115deg,
-    #ffffff 0%,
-    #f4f4f5 32%,
-    #93c5fd 54%,
-    #f4f4f5 76%,
-    #e4e4e7 100%
+    110deg,
+    #f8fafc 0%,
+    #f1f5f9 38%,
+    #bae6fd 62%,
+    #e2e8f0 84%,
+    #f8fafc 100%
   );
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: name-sheen 9s ease-in-out infinite;
+  animation: name-sheen 12s ease-in-out infinite;
 }
 
 @keyframes name-sheen {
@@ -69,7 +61,7 @@
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 34s linear infinite;
+  animation: marquee-scroll 40s linear infinite;
 }
 
 .marquee-wrapper:hover .marquee-track {
@@ -85,7 +77,7 @@
   }
 }
 
-/* Interactive cursor-following spotlight for project rows */
+/* Interactive cursor-following spotlight tinted per project accent */
 .project-spotlight {
   position: relative;
 }
@@ -96,12 +88,12 @@
   inset: 0;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 240ms cubic-bezier(0.16, 1, 0.3, 1);
   background: radial-gradient(
     560px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    rgba(96, 165, 250, 0.11),
-    rgba(255, 255, 255, 0.025) 40%,
-    transparent 70%
+    var(--spot-color, rgba(56, 189, 248, 0.11)),
+    rgba(255, 255, 255, 0.015) 45%,
+    transparent 74%
   );
 }
 
@@ -117,7 +109,7 @@
 
   .hero-name-gradient {
     animation: none;
-    background-position: 25% 50%;
+    background-position: 20% 50%;
   }
 
   .marquee-track {

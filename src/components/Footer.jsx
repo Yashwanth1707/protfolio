@@ -7,16 +7,22 @@ const socialLinks = [
     icon: SiGithub,
     href: 'https://github.com/Yashwanth1707',
     label: 'GitHub',
+    color: '#E2E8F0',
+    badgeBg: 'bg-white/[0.08]',
   },
   {
     icon: FaLinkedinIn,
     href: 'https://www.linkedin.com/in/yashwanth-g-4899b2132/',
     label: 'LinkedIn',
+    color: '#38BDF8',
+    badgeBg: 'bg-sky-500/15',
   },
   {
     icon: LuMail,
     href: 'mailto:Yashwanthgunam@gmail.com',
     label: 'Email',
+    color: '#2DD4BF',
+    badgeBg: 'bg-teal-500/15',
   },
 ]
 
@@ -32,18 +38,18 @@ const Footer = () => {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="bg-[#09090B] border-t border-white/10">
+    <footer className="border-t border-white/10 bg-[#090B10]/70 backdrop-blur-sm">
       <div className="max-w-6xl mx-auto px-5 sm:px-6 md:px-10 py-12 sm:py-14 md:py-16">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-8 sm:pb-10 border-b border-white/10">
           <div>
             <a
               href="#home"
-              className="font-display text-lg font-semibold text-zinc-100 hover:text-white transition-colors"
+              className="font-display text-lg font-semibold text-slate-100 hover:text-white transition-colors"
             >
               Yashwanth G
             </a>
-            <p className="text-sm text-zinc-500 mt-1">
-              Full Stack Developer · Web, Mobile &amp; Agentic AI Systems
+            <p className="text-sm text-slate-400 mt-1">
+              Freelance &amp; Contract Developer in India · Web, Mobile &amp; AI Automation
             </p>
           </div>
 
@@ -55,7 +61,7 @@ const Footer = () => {
               <a
                 key={item.name}
                 href={item.href}
-                className="text-sm text-zinc-400 hover:text-zinc-100 transition-colors whitespace-nowrap"
+                className="text-sm text-slate-400 hover:text-sky-300 transition-colors whitespace-nowrap"
               >
                 {item.name}
               </a>
@@ -64,11 +70,11 @@ const Footer = () => {
         </div>
 
         <div className="pt-7 sm:pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <p className="text-xs text-zinc-500 tabular-nums">
+          <p className="text-xs text-slate-500 tabular-nums">
             &copy; {currentYear} Yashwanth G. All rights reserved.
           </p>
 
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-3">
             {socialLinks.map((social) => {
               const Icon = social.icon
               return (
@@ -78,9 +84,10 @@ const Footer = () => {
                   target={social.href.startsWith('http') ? '_blank' : undefined}
                   rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                   aria-label={social.label}
-                  className="text-zinc-500 hover:text-zinc-100 transition-colors p-1.5 -m-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 rounded"
+                  className={`w-9 h-9 rounded-lg border border-white/10 flex items-center justify-center transition-transform duration-150 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${social.badgeBg}`}
+                  style={{ color: social.color }}
                 >
-                  <Icon className="w-[18px] h-[18px]" aria-hidden="true" />
+                  <Icon className="w-4 h-4" aria-hidden="true" />
                 </a>
               )
             })}

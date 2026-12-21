@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { MotionConfig } from 'framer-motion'
+import ScrollBackdrop from './components/ScrollBackdrop'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import MarqueeRibbon from './components/MarqueeRibbon'
@@ -12,7 +13,6 @@ import Footer from './components/Footer'
 import ScrollToTop from './components/ScrollToTop'
 
 function App() {
-  // Dynamically resolve canonical & og:url tags for any deployment domain (Vercel, custom domain)
   useEffect(() => {
     const currentUrl = window.location.origin + window.location.pathname
 
@@ -35,18 +35,21 @@ function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#09090B] text-[#F4F4F5] overflow-x-clip">
-        <Navbar />
-        <main>
-          <Hero />
-          <MarqueeRibbon />
-          <Projects />
-          <About />
-          <Skills />
-          <Services />
-          <Contact />
-        </main>
-        <Footer />
+      <div className="relative min-h-screen bg-[#090B10] text-[#F1F5F9] overflow-x-clip">
+        <ScrollBackdrop />
+        <div className="relative z-10">
+          <Navbar />
+          <main>
+            <Hero />
+            <MarqueeRibbon />
+            <Projects />
+            <About />
+            <Skills />
+            <Services />
+            <Contact />
+          </main>
+          <Footer />
+        </div>
         <ScrollToTop />
       </div>
     </MotionConfig>
