@@ -117,7 +117,7 @@ const HeroShowcase = () => {
           rotateY: smoothTiltY,
           transformStyle: 'preserve-3d',
         }}
-        className="relative w-full aspect-[4/3] sm:aspect-[16/11] lg:aspect-[5/4.4] will-change-transform"
+        className="relative w-full aspect-[4/3] sm:aspect-[16/10] lg:aspect-[16/10.5] xl:aspect-[16/9.8] will-change-transform"
       >
         {showcaseItems.map((item, idx) => {
           const offset = (idx - active + showcaseItems.length) % showcaseItems.length

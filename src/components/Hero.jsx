@@ -87,22 +87,22 @@ const Hero = () => {
     <section
       id="home"
       ref={heroRef}
-      className="relative min-h-[100svh] flex flex-col justify-between pt-24 sm:pt-28 md:pt-32 pb-10 sm:pb-12 overflow-hidden"
+      className="relative min-h-[100svh] flex flex-col justify-between pt-20 sm:pt-24 md:pt-28 pb-8 sm:pb-10 overflow-x-clip"
     >
       {/* Subtle architectural perspective grid fading smoothly into pure black */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 opacity-[0.16] [background-image:linear-gradient(rgba(125,211,252,0.22)_1px,transparent_1px),linear-gradient(90deg,rgba(125,211,252,0.22)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_70%_58%_at_50%_26%,#000_22%,transparent_100%)]"
+        className="pointer-events-none absolute inset-0 z-0 opacity-[0.14] [background-image:linear-gradient(rgba(125,211,252,0.22)_1px,transparent_1px),linear-gradient(90deg,rgba(125,211,252,0.22)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_75%_60%_at_50%_26%,#000_22%,transparent_100%)]"
       />
 
-      {/* Focused electric-blue spotlight horizon directly behind the Hero */}
+      {/* Focused electric-blue spotlight horizon spanning wide screens seamlessly */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-[-10rem] left-1/2 -translate-x-1/2 w-[56rem] h-[28rem] rounded-full bg-gradient-to-b from-sky-400/20 via-blue-600/12 to-transparent blur-[110px]"
+        className="pointer-events-none absolute top-[-12rem] left-1/2 -translate-x-1/2 w-[min(96vw,88rem)] h-[30rem] rounded-full bg-gradient-to-b from-sky-400/20 via-blue-600/12 to-transparent blur-[110px]"
       />
 
-      <div className="relative z-10 max-w-6xl w-full mx-auto px-5 sm:px-6 md:px-10 my-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+      <div className="relative z-10 w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-24 my-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-16 items-center">
           {/* Left column: monumental name, crisp hook & high-contrast CTAs */}
           <motion.div
             style={{ y: contentParallaxY }}
@@ -125,10 +125,10 @@ const Hero = () => {
 
             {/* Monumental flowing gradient display name */}
             <div className="mb-4 sm:mb-5">
-              <h1 className="font-display font-bold tracking-[-0.045em] leading-[0.94] text-[clamp(3rem,8.4vw,6.5rem)]">
+              <h1 className="font-display font-bold tracking-[-0.045em] leading-[0.98] text-[clamp(2.55rem,5.2vw,5.75rem)]">
                 <span className="block overflow-hidden pb-1.5">
                   <motion.span
-                    className="block hero-name-gradient"
+                    className="block hero-name-gradient sm:whitespace-nowrap"
                     initial={{ y: '108%', opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     transition={{ duration: 0.78, delay: 0.06, ease: easeEditorial }}
@@ -146,7 +146,7 @@ const Hero = () => {
                     animate={{ y: 0, opacity: 1 }}
                     exit={{ y: -16, opacity: 0 }}
                     transition={{ duration: 0.34, ease: easeEditorial }}
-                    className="font-display text-lg sm:text-2xl md:text-[1.75rem] font-semibold tracking-tight role-flow-gradient"
+                    className="font-display text-lg sm:text-2xl xl:text-[1.95rem] font-semibold tracking-tight role-flow-gradient"
                   >
                     {roles[roleIndex]}
                   </motion.p>
@@ -159,7 +159,7 @@ const Hero = () => {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.24, ease: easeEditorial }}
-              className="text-sm sm:text-base md:text-[17px] text-slate-300 leading-relaxed max-w-[50ch] mb-6 sm:mb-7"
+              className="text-sm sm:text-base xl:text-[18px] text-slate-300 leading-relaxed max-w-[54ch] mb-6 sm:mb-8"
             >
               I turn complex operations into fast, calm software—shipping production
               web platforms, mobile apps for all users, and practical AI automations
@@ -230,7 +230,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 26, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.82, delay: 0.16, ease: easeEditorial }}
-            className="lg:col-span-6 xl:col-span-6 pt-10 lg:pt-4 pr-6 sm:pr-7 will-change-transform"
+            className="lg:col-span-6 xl:col-span-6 pt-10 lg:pt-8 pr-6 sm:pr-7 will-change-transform"
           >
             <HeroShowcase />
           </motion.div>
@@ -241,7 +241,7 @@ const Hero = () => {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.5, ease: easeEditorial }}
-          className="mt-12 sm:mt-14 md:mt-16 glass-surface rounded-2xl border border-white/12 px-5 sm:px-7 py-5 sm:py-6 grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8"
+          className="mt-10 sm:mt-12 xl:mt-14 glass-surface rounded-2xl border border-white/12 px-6 sm:px-8 xl:px-10 py-5 sm:py-6 grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 xl:gap-12"
         >
           <div className="md:border-r md:border-white/10 md:pr-6">
             <p className="font-mono text-2xl sm:text-3xl font-semibold name-flow-gradient tabular-nums">

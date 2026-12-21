@@ -52,7 +52,7 @@ const About = () => {
       ref={sectionRef}
       className="py-20 sm:py-24 md:py-32 border-t border-border"
     >
-      <div className="max-w-6xl mx-auto px-5 sm:px-6 md:px-10">
+      <div className="w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <motion.div
             initial={{ opacity: 0, y: 22 }}

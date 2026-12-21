@@ -41,7 +41,7 @@ const Footer = () => {
 
   return (
     <footer className="glass-nav border-t border-white/10">
-      <div className="max-w-6xl mx-auto px-5 sm:px-6 md:px-10 py-12 sm:py-14 md:py-16">
+      <div className="w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-24 py-12 sm:py-14 md:py-16">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-8 sm:pb-10 border-b border-border">
           <div>
             <a

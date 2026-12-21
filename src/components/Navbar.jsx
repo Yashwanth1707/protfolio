@@ -71,7 +71,7 @@ const Navbar = () => {
         style={{ scaleX }}
       />
 
-      <div className="max-w-6xl mx-auto px-5 sm:px-6 md:px-10 h-16 md:h-20 flex items-center justify-between gap-6">
+      <div className="w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-24 h-16 md:h-20 flex items-center justify-between gap-6">
         {/* Clean gradient wordmark */}
         <a
           href="#home"
